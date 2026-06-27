@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block card_class %} card-wide{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'book_list' %}" class="back-link">&laquo; Ro'yxatga qaytish</a>
+
+<h1 class="detail-title">{{ book.title }}</h1>
+{% if book.author %}
+  <p class="subtitle">{{ book.author }}</p>
+{% endif %}
+
+{% if book.has_video %}
+  <div class="video-wrap video-wrap-large">
+    {% if book.video_file %}
+      <video controls preload="metadata">
+        <source src="{{ book.video_file.url }}" type="video/mp4">
+        Brauzeringiz video tegini qo'llamaydi.
+      </video>
+    {% elif book.video_url %}
+      <iframe src="{{ book.video_embed_url }}"
+              title="{{ book.display_video_title }}"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+    {% endif %}
+  </div>
+  <p class="video-caption">🎬 {{ book.display_video_title }}</p>
+{% endif %}
+
+{% if book.has_audio %}
+  <div class="audio-section">
+    <p class="audio-label">🎧 Tinglash: {{ book.display_audio_title }}</p>
+    <audio controls preload="metadata" class="audio-player">
+      <source src="{{ book.audio_file.url }}" type="audio/mpeg">
+      Brauzeringiz audio tegini qo'llamaydi.
+    </audio>
+  </div>
+{% endif %}
+
+{% if book.description %}
+  <p class="book-description">{{ book.description }}</p>
+{% endif %}
+
+{% if book.published_date %}
+  <p class="book-meta">Nashr sanasi: {{ book.published_date }}</p>
+{% endif %}
+
+{% if book.full_text %}
+  <div class="full-text-section">
+    <h2 class="section-heading">📖 O'qish</h2>
+    <div class="full-text">{{ book.full_text|linebreaks }}</div>
+  </div>
+{% endif %}
+
+{% endblock %}

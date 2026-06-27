@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Kirish{% endblock %}
+{% block content %}
+  <h2>Tizimga kirish</h2>
+  <p>Davom etish uchun hisobingizga kiring</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Kirish</button>
+  </form>
+
+  <p>Hisobingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'tish</a></p>
+{% endblock %}
